@@ -1,107 +1,38 @@
-# Actividad Base: Flask + DataXY
+# DCSH01 - Desarrollo de Software para Hardware
+## Evaluación Sumativa 4.2: Visualización de Datos X-Y con Flask
 
-Este repositorio es un ejemplo inicial para practicar con **Flask** y **GitHub**.
-La intensión es que los estudiantes lo usen como punto de partida, lo modifiquen y luego lo suban a su propio repositorio.
-
----
-
-## Objetivo
-
-* Clonar el repositorio y trabajar en una copia personal
-* Ejecutar Flask y recibir datos **x, y** desde una aplicación móvil
-* Visualizar datos en una página HTML sencilla
-* Subir cambios a GitHub
+**Institución:** INACAP  
+**Asignatura:** Desarrollo de Software para Hardware (DCSH01)  
+**Alumno:** Vicente Orlando Sandoval Contreras  
+**RUT:** 19.893.817-3  
+**Carrera:** Ingeniería en Electrónica / Automatización y Control Industrial  
 
 ---
 
-## Requisitos
+## 📝 Descripción del Proyecto
 
-* Entorno para Python y Flask instalados
-* Cuenta en GitHub
-* Aplicación móvil (APK) para enviar datos
+Este proyecto consiste en el desarrollo y personalización de una aplicación web embebida utilizando el microframework **Flask (Python)**. El sistema está diseñado para recibir de forma remota coordenadas dinámicas de los ejes **X** e **Y** transmitidas mediante un protocolo de red TCP desde una aplicación móvil (APK) hacia un socket en el servidor web.
 
----
-
-## Descarga de Aplicación APK
-
-Se puede descargar la aplicación móvil desde aquí:
-
-[Descargar XYaTCPfull.apk](./XYaTCPfull.apk)
+La interfaz de usuario procesa estas variables físicas y las mapea en tiempo real dentro de estructuras de visualización geométrica interactiva a lo largo de tres vistas independientes distribuidas en pestañas.
 
 ---
 
-## Pasos básicos
+## 🚀 Arquitectura y Pestañas de Visualización (Etapa 2)
 
-### 1. Clonar el repositorio
+El sistema integra un menú de navegación limpio que interconecta tres representaciones distintas de los datos recibidos, cumpliendo el requerimiento de navegación fluida entre vistas:
 
-```bash
-git clone https://github.com/jotaefepece/Actividad-dataXY-base
-cd Actividad-dataXY-base
-```
-
-### 2. Instalar y ejecutar la aplicación apk
-
-```bash
-### La red del celular tiene que estar en la misma red local ###
-```
-
-### 3. Ejecutar Flask
-
-```bash
-python3 app.py
-```
-
-### 4. Probar en el navegador
-
-```
-http://127.0.0.1:5000
-```
+1. **Matriz Completa (Página Principal):** Muestra una cuadrícula bidimensional expandida de $4 \times 4$. Un recuadro iluminado en azul se desplaza de forma interactiva mapeando la posición exacta de la intersección de ambas coordenadas (X, Y).
+2. **Solo Filas:** Una vista alternativa orientada al análisis del eje Y. Isonomiza la pantalla aislando los datos en bloques horizontales, donde la fila calculada se ilumina dinámicamente indicando la franja espacial del dispositivo.
+3. **Solo Columnas:** Una vista alternativa orientada al análisis del eje X. La interfaz distribuye el espacio de forma vertical, destacando de manera independiente la columna activa (en color verde) según el desplazamiento lateral del sensor.
 
 ---
 
-## Estructura del ejercicio
+## 🛠️ Restricciones Técnicas Obligatorias Cumplidas
 
-```bash
-.
-├── app.py
-├── capturas
-│   ├── archivos-base.png
-│   └── vista-base.png
-├── README.md
-├── templates
-│   └── index.html
-└── XYaTCPfull.apk
-```
+Para la asignación completa del puntaje según la rúbrica de evaluación, el software se construyó bajo condiciones estrictas de diseño:
 
----
-
-## Capturas
-
-### Estructura de archivos
-
-![Estructura de los archivos](capturas/archivos-base.png)
-
----
-
-### Vista en el navegador
-
-![Vista HTML](capturas/vista-base.png)
-
----
-
-## Inicio del ejercicio
-
-Cada estudiante debe:
-
-* Crear una pestaña en Flask que muestre un dato recibido
-* Modificar el HTML para encender una celda en un rectángulo **2x2** según los valores **x, y**
-* Subir su versión modificada a su propio repositorio
-
----
-
-## Notas
-
-* Este README es solo una guía básica.
-* El trabajo final depende de cada estudiante y de cómo adapte el ejercicio.
+* **🚫 Cero JavaScript:** No se empleó ninguna etiqueta `<script>` ni lógica en el lado del cliente. El refresco automático (cada 2 segundos) y el cambio de pestañas se controlan nativamente desde el servidor mediante Flask y reyecciones dinámicas de parámetros de consulta (`?tab=`) con el motor de plantillas **Jinja**.
+* **🎨 CSS Embebido:** Todo el código de estilos visuales se encuentra definido de forma exclusiva dentro de la etiqueta `<head>` del archivo HTML.
+* **🆔 Selectores de ID Únicos:** En cumplimiento estricto con la pauta, no se utilizaron atributos ni selectores de clases (`class`). Todas las referencias decorativas y lógicas en CSS se aplican empleando únicamente selectores por `id`.
 
 ---
